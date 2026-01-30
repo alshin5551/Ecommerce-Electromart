@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+{% extends 'Dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Category</title>
+</head>
+<body>
+  <div class="card">
+    <div class="card-body">
+      <h4 class="card-title">Edit Category</h4>
+      <p class="card-description">Update category details</p>
+
+      <!-- Example: action points to your update view -->
+      <form class="forms-sample" action="{% url 'update_category' cid=category.id %}" method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Category Name -->
+        <div class="form-group">
+          <label for="c_name">Category Name</label>
+          <input type="text" class="form-control" id="c_name" name="c_name"
+                 value="{{ category.c_name }}" maxlength="40" placeholder="Enter category name">
+        </div>
+
+        <!-- Category Description -->
+        <div class="form-group">
+          <label for="c_desc">Description</label>
+          <input type="text" class="form-control" id="c_desc" name="c_desc"
+                 value="{{ category.c_desc }}" maxlength="40" placeholder="Enter description">
+          <!-- Or textarea if you prefer:
+          <textarea class="form-control" id="c_desc" name="c_desc" rows="3" maxlength="40">{{ category.c_desc }}</textarea>
+          -->
+        </div>
+
+        <!-- Category Image -->
+        <div class="form-group">
+          <label for="c_image">Category Image</label>
+          {% if category.c_image %}
+            <p>Current image:</p>
+            <img src="{{ category.c_image.url }}" alt="Category Image" style="max-width:150px; margin-bottom:10px;">
+          {% endif %}
+          <input type="file" class="form-control" id="c_image" name="c_image" accept="image/*">
+        </div>
+
+        <!-- Buttons -->
+        <button type="submit" class="btn btn-primary mr-2">Update</button>
+        <a href="#" class="btn btn-dark">Cancel</a>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
+{% endblock %}

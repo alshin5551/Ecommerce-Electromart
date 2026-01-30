@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+{% extends 'Dashboard.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+  <div class="card">
+  <div class="card-body">
+    <h4 class="card-title">Add Category </h4>
+    <p class="card-description">Enter category details</p>
+    <form class="forms-sample" action="{% url 'save_category' %}" method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <!-- Category Name -->
+      <div class="form-group">
+        <label for="c_name">Category Name</label>
+        <input type="text" class="form-control" id="c_name" name="category_name" placeholder="Enter category name" maxlength="40">
+      </div>
+
+      <!-- Category Description -->
+      <div class="form-group">
+        <label for="c_desc">Description</label>
+        <input type="text" class="form-control" id="c_desc" name="category_desc" placeholder="Enter description" maxlength="40">
+        <!-- Or use textarea if you want more space:
+        <textarea class="form-control" id="c_desc" name="c_desc" rows="3" maxlength="40"></textarea>
+        -->
+      </div>
+
+      <!-- Category Image -->
+      <div class="form-group">
+        <label for="c_image">Category Image</label>
+        <input type="file" class="form-control" id="c_image" name="c_image" accept="image/*">
+      </div>
+
+      <!-- Buttons -->
+      <button type="submit" class="btn btn-primary mr-2">Submit</button>
+      <button type="reset" class="btn btn-dark">Cancel</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>
+{% endblock %}
